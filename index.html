@@ -112,9 +112,9 @@
         </div>
     </div>
 
-    <button type="button" class="btn-green" onclick="showModel()">Submit &amp; Reveal Model Answer</button>
+ <button type="button" class="btn-green" onclick="showModel()">Submit &amp; Reveal Model Answer</button>
 
-    <div id="modelBox" class="model-answer">
+    <div id="modelBox" style="display: none; background-color: #e8f5e9; border: 2px solid #00796B; padding: 20px; margin-top: 25px;">
         <h3>Model Answer &amp; Self-Assessment</h3>
         <p><em>The integration of Artificial Intelligence (AI) into modern healthcare offers significant socio-economic benefits, primarily through driving administrative <strong>efficiency</strong> and medical <strong>automation</strong>. AI diagnostics tools can scan patient data rapidly, drastically reducing wait times.</em></p>
         <p><em>However, these advancements present notable risks regarding <strong>data privacy</strong> and <strong>algorithmic bias</strong>. If historical medical training data lacks diversity, the AI may yield flawed diagnoses for specific demographics.</em></p>
@@ -124,7 +124,7 @@
     </div>
 
 <script>
-    // This function automatically stitches the inputs into the bottom field
+    // Stitches the inputs into the bottom field
     function updateEssay() {
         var s1 = document.getElementById('input1').value;
         var s2 = document.getElementById('input2').value;
@@ -138,7 +138,7 @@
         document.getElementById('finalDisplay').value = completeText;
     }
 
-    // This function runs the copy utility safely
+    // Runs the copy utility safely
     function copyText() {
         var textContainer = document.getElementById("finalDisplay");
         if(textContainer.value.trim() === "") {
@@ -151,9 +151,18 @@
         alert("Copied to clipboard!");
     }
 
-    // This function triggers the hidden block visibility
+    // Forcefully triggers the hidden block visibility
     function showModel() {
-        document.getElementById('modelBox').style.display = "block";
+        var targetBox = document.getElementById('modelBox');
+        
+        if (targetBox) {
+            // Force the element to become visible
+            targetBox.style.setProperty('display', 'block', 'important');
+            targetBox.style.display = "block";
+        } else {
+            // Troubleshooting fallback alert
+            alert("Error: The script ran, but could not find the element named 'modelBox' in the HTML structure.");
+        }
     }
 </script>
 
