@@ -2,289 +2,160 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Writing Scaffold</title>
+    <title>AI Writing Scaffold</title>
     <style>
-        :root {
-            --primary-heading: #007BA6;
-            --keyword-color: #C62828;
-            --body-text: #333333;
-            --instruction-color: #00796B;
-            --url-links: #0056B3;
-            --bg-light: #f9f9f9;
-            --border-color: #cccccc;
-        }
-
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: var(--body-text);
+            font-family: Arial, sans-serif;
+            color: #333333; /* Body Text Color */
             line-height: 1.6;
-            margin: 0;
             padding: 20px;
-            background-color: #ffffff;
-        }
-
-        .container {
             max-width: 800px;
             margin: 0 auto;
         }
-
-        h1, h2, h3 {
-            color: var(--primary-heading);
-            margin-top: 0;
-        }
-
+        h2, h3 { color: #007BA6; } /* Primary Heading Color */
+        
         .instruction-box {
             background-color: #e0f2f1;
-            border-left: 5px solid var(--instruction-color);
+            border-left: 5px solid #00796B; /* Instruction Color */
             padding: 15px;
             margin-bottom: 25px;
-            border-radius: 4px;
         }
-
-        .instruction-title {
-            color: var(--instruction-color);
-            font-weight: bold;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-        }
-
-        .exam-question-box {
-            background-color: var(--bg-light);
-            border: 2px solid var(--primary-heading);
-            padding: 20px;
-            border-radius: 6px;
-            margin-bottom: 30px;
-        }
-
-        .keyword {
-            color: var(--keyword-color);
-            font-weight: bold;
-        }
-
+        .keyword { color: #C62828; font-weight: bold; } /* Keyword Color */
+        
         .keyword-bank {
             background: #ffebee;
-            padding: 10px 15px;
-            border-radius: 4px;
-            margin-top: 10px;
+            padding: 10px;
             border: 1px solid #ffcdd2;
+            margin-top: 10px;
         }
-
-        .scaffold-step {
+        .step {
             margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ccc;
         }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
         textarea {
             width: 100%;
             box-sizing: border-box;
-            padding: 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-family: inherit;
+            padding: 10px;
             font-size: 1rem;
-            resize: vertical;
         }
-
-        textarea:focus {
-            outline: none;
-            border-color: var(--primary-heading);
-            box-shadow: 0 0 5px rgba(0, 123, 166, 0.3);
-        }
-
-        .master-output-box {
+        .output-section {
             background-color: #f0f7f9;
-            border: 1px dashed var(--primary-heading);
-            padding: 20px;
-            border-radius: 6px;
-            margin-top: 30px;
+            border: 2px dashed #007BA6;
+            padding: 15px;
+            margin-top: 25px;
         }
-
-        .button-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
         button {
-            padding: 10px 20px;
+            padding: 10px 15px;
             font-size: 1rem;
             font-weight: bold;
-            border: none;
-            border-radius: 4px;
             cursor: pointer;
-            transition: background 0.2s ease;
+            margin-top: 10px;
+            margin-right: 10px;
         }
-
-        .btn-primary {
-            background-color: var(--primary-heading);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #005f82;
-        }
-
-        .btn-secondary {
-            background-color: #e0e0e0;
-            color: var(--body-text);
-        }
-
-        .btn-secondary:hover {
-            background-color: #d5d5d5;
-        }
-
-        .btn-success {
-            background-color: var(--instruction-color);
-            color: white;
-            width: 100%;
-            padding: 15px;
-            font-size: 1.1rem;
-            margin-top: 20px;
-        }
-
-        .btn-success:hover {
-            background-color: #005b51;
-        }
-
-        .model-answer-section {
+        .btn-blue { background-color: #007BA6; color: white; border: none; }
+        .btn-green { background-color: #00796B; color: white; border: none; width: 100%; padding: 15px; font-size: 1.1rem;}
+        
+        .model-answer {
             display: none;
             background-color: #e8f5e9;
-            border: 2px solid var(--instruction-color);
+            border: 2px solid #00796B;
             padding: 20px;
-            border-radius: 6px;
-            margin-top: 30px;
-            animation: fadeIn 0.5s ease-in-out;
+            margin-top: 25px;
         }
-
-        a {
-            color: var(--url-links);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .toast {
-            display: none;
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #333;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 4px;
-            font-size: 0.9rem;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        a { color: #0056B3; text-decoration: none; } /* URL Links Color */
+        a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
 
-<div class="container">
-
     <div class="instruction-box">
-        <div class="instruction-title">How to use this frame</div>
-        <p style="margin: 0;">Work through Steps 1 to 3 sequentially. As you type into each section, your full response will automatically compile at the bottom of the page. Once you are finished, click "Submit and Reveal Model Answer" to self-assess your work.</p>
+        <strong style="color: #00796B;">INSTRUCTIONS:</strong>
+        <p style="margin: 5px 0 0 0;">Type your answers into Steps 1, 2, and 3 below. Your full essay will build automatically inside the box at the bottom. When you are finished, click the green button to review the model answer.</p>
     </div>
 
-    <div class="exam-question-box">
+    <div style="background-color: #f9f9f9; border: 2px solid #007BA6; padding: 15px; margin-bottom: 25px;">
         <h2>Exam Question (8 Marks)</h2>
-        <p style="font-size: 1.1rem; font-weight: 500;">
-            Discuss the socio-economic impacts of introducing <span class="keyword">Artificial Intelligence (AI)</span> into modern healthcare systems. 
+        <p style="font-size: 1.1rem;">
+            Discuss the socio-economic impacts of introducing <span class="keyword">Artificial Intelligence (AI)</span> into modern healthcare systems.
         </p>
-        <p><em>In your answer, you should consider both positive and negative impacts.</em></p>
-        
         <div class="keyword-bank">
-            <strong>Recommended Technical Keywords:</strong> 
-            <span class="keyword">Automation</span>, 
-            <span class="keyword">Efficiency</span>, 
-            <span class="keyword">Redundancy</span>, 
-            <span class="keyword">Data Privacy</span>, 
-            <span class="keyword">Algorithmic Bias</span>
+            <strong>Key Vocabulary Required:</strong> 
+            <span class="keyword">Automation</span>, <span class="keyword">Efficiency</span>, <span class="keyword">Redundancy</span>, <span class="keyword">Data Privacy</span>, <span class="keyword">Algorithmic Bias</span>
         </div>
     </div>
 
-    <div class="scaffold-step">
-        <div class="instruction-title">Step 1: Introduction & Positive Impact</div>
-        <label for="step1-input">State what the technology is and write three sentences explaining a positive impact using the keywords <span class="keyword">Efficiency</span> and <span class="keyword">Automation</span>:</label>
-        <textarea id="step1-input" rows="4" placeholder="Start typing your introduction here..."></textarea>
+    <div class="step">
+        <label>Step 1: Introduction &amp; Efficiencies</label>
+        <p style="color: #00796B; margin: 0 0 8px 0; font-size: 0.95rem;">Write 3 sentences explaining positive impacts. Use the keywords: <span class="keyword">Efficiency</span> and <span class="keyword">Automation</span>.</p>
+        <textarea id="input1" rows="4" onkeyup="updateEssay()" placeholder="Type your first paragraph here..."></textarea>
     </div>
 
-    <div class="scaffold-step">
-        <div class="instruction-title">Step 2: Negative Impact & Risks</div>
-        <label for="step2-input">Now write three sentences outlining a potential risk or negative side-effect. Use the keywords <span class="keyword">Algorithmic Bias</span> or <span class="keyword">Data Privacy</span>:</label>
-        <textarea id="step2-input" rows="4" placeholder="However, a significant drawback of AI implementation is..."></textarea>
+    <div class="step">
+        <label>Step 2: Risks &amp; Drawbacks</label>
+        <p style="color: #00796B; margin: 0 0 8px 0; font-size: 0.95rem;">Write 3 sentences outlining technical or societal risks. Use the keywords: <span class="keyword">Algorithmic Bias</span> or <span class="keyword">Data Privacy</span>.</p>
+        <textarea id="input2" rows="4" onkeyup="updateEssay()" placeholder="However, a significant drawback is..."></textarea>
     </div>
 
-    <div class="scaffold-step">
-        <div class="instruction-title">Step 3: Conclusion & Evaluation</div>
-        <label for="step3-input">Conclude your answer. Bring your arguments together to make a final judgment on whether the overall impact of AI is positive or negative:</label>
-        <textarea id="step3-input" rows="4" placeholder="To conclude, while there are valid concerns, the overall impact..."></textarea>
+    <div class="step">
+        <label>Step 3: Conclusion</label>
+        <p style="color: #00796B; margin: 0 0 8px 0; font-size: 0.95rem;">Provide a final summary judgment statement on whether AI is a net positive or negative.</p>
+        <textarea id="input3" rows="4" onkeyup="updateEssay()" placeholder="To conclude, the overall impact..."></textarea>
     </div>
 
-    <div class="master-output-box">
+    <div class="output-section">
         <h3>Your Compiled Response</h3>
-        <p style="font-size: 0.9rem; color: #666; margin-top: -10px;">Your entries above are automatically combined below. Check through it for flow and spelling.</p>
-        <textarea id="master-output" rows="8" readonly placeholder="Your compiled answer will appear here as you type above..."></textarea>
-        
-        <div class="button-group">
-            <button class="btn-primary" onclick="copyToClipboard()">Copy to Clipboard</button>
-            <button class="btn-secondary" onclick="printResponse()">Print Response</button>
+        <textarea id="finalDisplay" rows="8" readonly placeholder="Your paragraphs will stitch together automatically here as you type..."></textarea>
+        <div>
+            <button type="button" class="btn-blue" onclick="copyText()">Copy Text to Clipboard</button>
         </div>
     </div>
 
-    <button class="btn-success" onclick="revealModelAnswer()">Submit & Reveal Model Answer</button>
+    <button type="button" class="btn-green" onclick="showModel()">Submit &amp; Reveal Model Answer</button>
 
-    <div id="model-answer" class="model-answer-section">
-        <h3>Model Answer & Self-Assessment</h3>
-        <div class="instruction-box">
-            <div class="instruction-title">Self-Assessment Guidelines</div>
-            <p style="margin: 0;">Compare your compiled text with the model answer below. Did you include a clear introduction, both sides of the debate, and a definitive conclusion? Did you use the <span class="keyword">keywords</span> correctly?</p>
-        </div>
-        
-        <p><strong>Example 8-Mark Response:</strong></p>
-        <p><em>The integration of Artificial Intelligence (AI) into modern healthcare offers significant socio-economic benefits, primarily through driving administrative <strong>efficiency</strong> and medical <strong>automation</strong>. AI diagnostics tools can scan patient data rapidly, drastically reducing wait times and allowing doctors to focus on complex cases.</em></p>
-        
-        <p><em>However, these advancements present notable risks regarding <strong>data privacy</strong> and <strong>algorithmic bias</strong>. If historical medical training data lacks diversity, the AI may yield flawed diagnoses for specific demographics. Furthermore, relying heavily on AI automation risks creating job <strong>redundancy</strong> for administrative staff.</em></p>
-        
-        <p><em>In conclusion, while the economic efficiencies of AI are undeniable, healthcare providers must aggressively safeguard against data leaks and biases. Overall, AI represents a net-positive evolution for healthcare, provided stringent regulations are maintained.</em></p>
-
-        <p style="margin-top: 20px; font-size: 0.9rem;">Need more help with exam techniques? Check out the official <a href="https://www.example.com/exam-spec" target="_blank">Exam Specification Guide</a>.</p>
+    <div id="modelBox" class="model-answer">
+        <h3>Model Answer &amp; Self-Assessment</h3>
+        <p><em>The integration of Artificial Intelligence (AI) into modern healthcare offers significant socio-economic benefits, primarily through driving administrative <strong>efficiency</strong> and medical <strong>automation</strong>. AI diagnostics tools can scan patient data rapidly, drastically reducing wait times.</em></p>
+        <p><em>However, these advancements present notable risks regarding <strong>data privacy</strong> and <strong>algorithmic bias</strong>. If historical medical training data lacks diversity, the AI may yield flawed diagnoses for specific demographics.</em></p>
+        <p><em>In conclusion, AI represents a net-positive evolution for healthcare, provided stringent regulations are maintained.</em></p>
+        <hr>
+        <p>Need more assistance? Read the full <a href="https://example.com" target="_blank">Exam Specification Document Here</a>.</p>
     </div>
-
-</div>
-
-<div id="toast" class="toast">Copied to clipboard!</div>
 
 <script>
-    // Elements
-    const step1 = document.getElementById('step1-input');
-    const step2 = document.getElementById('step2-input');
-    const step3 = document.getElementById('step3-input');
-    const masterOutput = document.getElementById('master-output');
-    const modelAnswerDiv = document.getElementById('model-answer');
-    const toast = document.getElementById('toast');
-
-    // Live Compile Function
-    function compileText() {
-        const text1 = step1.value.trim();
-        const text2 = step2.value.trim();
-        const text3 = step3.value.trim();
+    // This function automatically stitches the inputs into the bottom field
+    function updateEssay() {
+        var s1 = document.getElementById('input1').value;
+        var s2 = document.getElementById('input2').value;
+        var s3 = document.getElementById('input3').value;
         
-        // Combine sections with spacing if
+        var completeText = "";
+        if(s1.trim() !== "") { completeText += s1 + "\n\n"; }
+        if(s2.trim() !== "") { completeText += s2 + "\n\n"; }
+        if(s3.trim() !== "") { completeText += s3; }
+        
+        document.getElementById('finalDisplay').value = completeText;
+    }
+
+    // This function runs the copy utility safely
+    function copyText() {
+        var textContainer = document.getElementById("finalDisplay");
+        if(textContainer.value.trim() === "") {
+            alert("Please write something first!");
+            return;
+        }
+        textContainer.select();
+        textContainer.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        alert("Copied to clipboard!");
+    }
+
+    // This function triggers the hidden block visibility
+    function showModel() {
+        document.getElementById('modelBox').style.display = "block";
+    }
+</script>
+
+</body>
+</html>
